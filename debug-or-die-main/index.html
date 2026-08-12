@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DEBUG OR DIE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- ELEMENTO DO FUNDO ANIMADO HACKER -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="app-container">
+
+        <!-- TELA 1: LOGIN TERMINAL -->
+        <div id="screen-login" style="max-width: 400px;">
+            <h1 class="title-cyan">DEBUG OR DIE</h1>
+            <p class="subtitle">FAÇA SEU LOGIN, SALVE SEU PROGRESSO!!</p>
+            <input type="email" id="email" placeholder="E-mail (Qualquer um)" value="dev@teste.com">
+            <input type="password" id="password" placeholder="Senha (Qualquer uma)" value="123456">
+            <button class="btn-cyan" onclick="fazerLogin()">[ ACESSAR ]</button>
+        </div>
+
+        <!-- TELA 2: MENU PRINCIPAL & ESCOLHA DE JOGADORES -->
+        <div id="screen-menu" class="hidden">
+            <h1 class="title-cyan">DEBUG OR DIE</h1>
+            <p class="subtitle">> AUTENTICADO COM SUCESSO</p>
+            
+            <div style="margin: 20px 0; width: 100%; max-width: 250px;">
+                <label style="color: #00ffaa; display: block; margin-bottom: 5px; text-align: center;">QUANTIDADE DE JOGADORES:</label>
+                <select id="select-qtd-jogadores" style="text-align: center;">
+                    <option value="3">3 Jogadores</option>
+                    <option value="4" selected>4 Jogadores</option>
+                    <option value="5">5 Jogadores</option>
+                    <option value="6">6 Jogadores</option>
+                    <option value="7">7 Jogadores</option>
+                    <option value="8">8 Jogadores</option>
+
+                </select>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 250px;">
+                <button class="btn-cyan" onclick="configurarLobby()">> NOVO JOGO_</button>
+                <button class="btn-purple" onclick="irParaTela('screen-tutorial')">> COMO JOGAR_</button>
+                <button class="btn-purple" style="background-color: #551a8b; border-color: #6a1b9a;" onclick="deslogar()">[ ↩ LOGOUT ]</button>
+            </div>
+            
+            <!-- Tabela com Logs do Supabase -->
+            <div style="margin-top: 30px; width: 100%; max-width: 650px;">
+                <h3 style="color: #ff007f; text-align: left;">// LOGS DE PARTIDAS RECENTES</h3>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Partida</th>
+                            <th>Palavra Dev</th>
+                            <th>Impostor</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-rows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TELA 3: TUTORIAL EM TELA -->
+        <div id="screen-tutorial" class="hidden">
+            <h1 class="title-magenta">// MANUAL DO SISTEMA</h1>
+            <div class="terminal-box">
+                <p style="color: #00f2fe;">1. OBJETIVO:</p>
+                <p>Descobrir quem é o Impostor infiltrado na equipe de programadores.</p>
+                <p style="color: #00f2fe;">2. A DINÂMICA:</p>
+                <p>Todos os programadores recebem a mesma palavra secreta tecnológica. O Impostor recebe uma palavra ligeiramente diferente.</p>
+                <p style="color: #00f2fe;">3. O DEBATE:</p>
+                <p>Cada jogador dá uma pista em uma palavra sobre o seu código. Se o impostor for descoberto, vitória dos Devs!</p>
+            </div>
+            <button class="btn-cyan" onclick="irParaTela('screen-menu')">< VOLTAR AO MENU</button>
+        </div>
+
+        <!-- TELA 4: DIGITE OS NOMES -->
+        <div id="screen-lobby" class="hidden">
+            <h1 class="title-cyan">> CONFIGURAR NOMES_</h1>
+            <div id="players-grid" class="players-grid"></div>
+            <button class="btn-cyan" style="min-width: 260px;" onclick="iniciarSorteioCartas()">> INICIAR RODADA_</button>
+        </div>
+
+        <!-- TELA 5: EXIBIÇÃO PRIVADA -->
+        <div id="screen-reveal" class="hidden">
+            <h1 class="title-magenta" id="reveal-player-title">VEZ DE: JOGADOR</h1>
+            <div class="terminal-box" style="text-align: center;">
+                <h2 id="secret-word-box" style="color: #ffffff; min-height: 40px; margin: 0;">[ ÁREA SEGURA ]</h2>
+            </div>
+            <button class="btn-cyan" id="btn-action-reveal" onclick="gerenciarCliqueRevelar()">VER PALAVRA</button>
+        </div>
+
+        <!-- TELA 6: DEBATE E ENCERRAMENTO -->
+        <div id="screen-game" class="hidden">
+            <h1 class="title-cyan">DEBATE EM ANDAMENTO</h1>
+            <p class="subtitle">Discutam e descubram o bug do sistema!</p>
+            <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 400px;">
+                <button class="btn-cyan" onclick="finalizarPartida('Devs Venceram')">🏆 DEVS PEGARAM O IMPOSTOR</button>
+                <button class="btn-cyan" style="background-color: #ff007f; border-color: #ff007f; color: white;" onclick="finalizarPartida('Impostor Venceu')">👾 IMPOSTOR ESCAPOU</button>
+                <hr style="border: 1px solid rgba(0, 242, 254, 0.2); width: 100%; margin: 10px 0;">
+                <button class="btn-purple" style="background-color: #551a8b; border-color: #6a1b9a;" onclick="deslogar()">[ ↩ SAIR PARA O LOGIN ]</button>
+            </div>
+        </div>
+
+        <div class="version-tag"></div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
